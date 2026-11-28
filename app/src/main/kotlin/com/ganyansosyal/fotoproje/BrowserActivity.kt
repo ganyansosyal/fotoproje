@@ -2041,7 +2041,7 @@ class BrowserActivity : Activity() {
                 rows.add(Row(if (ti.isNotEmpty()) ti else shown(u), shown(u), { loadInCurrent(u) }, null))
             }
             showList(t("history"), rows, t("noHistory"), t("clear")) {
-                dart("clearHistory", null, { for (tb in tabs) tb.web?.clearHistory(); toast(t("cleared")) })
+                dart("clearHistory", null, { for (tb in tabs) { tb.web?.clearHistory(); tb.web?.clearFormData() }; try { android.webkit.WebStorage.getInstance().deleteAllData() } catch (_: Throwable) {}; toast(t("cleared")) })
             }
         }, { toast(t("noHistory")) })
     }

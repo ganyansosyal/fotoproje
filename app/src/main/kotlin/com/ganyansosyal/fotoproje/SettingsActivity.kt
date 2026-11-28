@@ -234,8 +234,8 @@ class SettingsActivity : Activity() {
             r.addView(b, LinearLayout.LayoutParams(0, dp(42), 1f).apply { setMargins(dp(4), 0, dp(4), 0) })
         }
         btn(tr("Önbellek", "Cache")) { try { WebView(this).clearCache(true) } catch (_: Throwable) {} }
-        btn(tr("Geçmiş", "History")) { Store.clearHistory() }
-        btn(tr("Çerezler", "Cookies")) { try { CookieManager.getInstance().removeAllCookies(null) } catch (_: Throwable) {} }
+        btn(tr("Geçmiş", "History")) { Store.clearHistory(); try { android.webkit.WebStorage.getInstance().deleteAllData() } catch (_: Throwable) {} }
+        btn(tr("Çerezler", "Cookies")) { try { CookieManager.getInstance().removeAllCookies(null); android.webkit.WebStorage.getInstance().deleteAllData() } catch (_: Throwable) {} }
         return r
     }
 
